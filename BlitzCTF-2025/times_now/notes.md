@@ -6,14 +6,14 @@ date: 2026-12-22
 
 # Times Now
 
-Hello Hackers! This is going to be a quick one as my exmas are going on right now, and I don't really have much time on my hands :')
+Hello Hackers! This is going to be a quick one as my exams are going on right now, and I don't really have much time on my hands :')
 
-Today we will be looking at a challenge from BlitzCTF 2025. The challenge archive can be found [here](https://github.com/1nv1sibl3/BlitzCTF-2025-Challenge-Archive/). All the challenges are GOATed so you should definately check them out. 
+Today we will be looking at a challenge from BlitzCTF 2025. The challenge archive can be found [here](https://github.com/1nv1sibl3/BlitzCTF-2025-Challenge-Archive/). All the challenges are GOATed so you should definitely check them out. 
 
 We will be looking at `Times Now` from rev. It was a 500 point challenge and had only 2 solves so this should be fun. 
 
-> NOTE: This is NOT a detailed reversal of the binary and I really recommend you do it youself first, the author, [5h1kh4r](https://blog.5h1kh4r.dev/) has done a great job with this binary. Mine is just an unintended solution, which felt like the easiest way to retrieve the flag. 
 
+> NOTE: This is NOT a detailed reversal of the binary and I really recommend you do it youself first, the author, [5h1kh4r](https://blog.5h1kh4r.dev/) has done a great job with this binary. Mine is just an unintended solution, which felt like the easiest way to retrieve the flag. 
 ## Introduction
 
 From our initial analysis, we can see that the binary has traces of OCaml. You should read more about that. Essentially, we trace the OCaml symbols to reach the actual logic of the binary which lives in `camlTimes_now.entry`. This is how we traced it:
@@ -22,7 +22,6 @@ From our initial analysis, we can see that the binary has traces of OCaml. You s
 flowchart TD
     A[caml_main] --> B[caml_startup_common] --> C[caml_start_program] --> D[caml_program] --> E[camlTimes_now.entry]
 ```
-
 ## The Exploitation
 
 When going through the decompile and inner functions, I noticed `caml_unix_time_unboxed(1)` and also, the README gave a timestamp. Also I saw this function:
@@ -110,7 +109,6 @@ tail -c +17 flag.txt.enc > flag.txt
 ```
 
 ![Success](success.png)
-
 And as you can see, it worked :))
 
 ```text
@@ -119,15 +117,14 @@ And as you can see, it worked :))
 ```
 
 ## Conclusion
-
 ![Solved](solved.png)
 
-I later talked to 5h1kh4r about this and he said this was an unintended solve which nobody thought of during the CTF. 
+I later talked to 5h1kh4r about this and he said this was an unintended solve which nobody thought of during the CTF. Solving it the intended way would be much harder and time consuming. 
 
-This might not be the cleanest method to do this, but this is definately the fastest. This writeup is more about intuition in reversing than actually reading the complete code and tracing the binary. 
+This might not be the cleanest method to do this, but this is definitely the fastest. This writeup is more about intuition in reversing than actually reading the complete code and tracing the binary. 
 
 I highly recommend you check out other challenges from the [archive](https://github.com/1nv1sibl3/BlitzCTF-2025-Challenge-Archive/) as I found them very fun. Coming from the pre-AI era, they are also a lot more approachable than many of the current crackmes that are filled with anti-AI junk. 
 
-That was it for today's writeup, I hope you had fun and learnt something new. I will see you soon with another fun article, until then
+That was it for today's writeup, I hope you had fun and learnt something new. I will see you soon with another fun article, until then,
 
 Happy Hacking! :))
